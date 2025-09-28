@@ -18,6 +18,11 @@
           Description is required
         </div>
 
+        <label>Progress:</label>
+        <select formControlName="progress">
+          <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
+        </select>
+
         <div class="buttons add-mode">
           <button type="submit" [disabled]="taskForm.invalid">Add</button>
           <button type="button" (click)="onClose()">Cancel</button>
@@ -29,10 +34,15 @@
         <p><strong>Title:</strong> Task #{{ task.id }}: {{ task.title }}</p>
 
         <label>Description:</label>
-        <textarea formControlName="description" [readonly]="task.completed"></textarea>
+        <textarea formControlName="description" [readonly]="!!task.completed"></textarea>
         <div class="error" *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
           Description is required
         </div>
+
+        <label>Progress:</label>
+        <select formControlName="progress" [disabled]="!!task.completed">
+          <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
+        </select>
 
         <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>
         <p *ngIf="!task.completed"><strong>Last Updated at:</strong> {{ task.lastUpdatedDate | date:'short' }}</p>

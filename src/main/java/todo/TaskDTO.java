@@ -13,6 +13,7 @@ public class TaskDTO {
   private LocalDateTime creationDate;
   private LocalDateTime lastUpdatedDate;
   private LocalDateTime completedDate;
+  private int progress;
 
   public TaskDTO() {
       super();
@@ -72,6 +73,14 @@ public class TaskDTO {
 
   public void setCompletedDate(LocalDateTime completedDate) {
     this.completedDate = completedDate;
+  }
+
+  public int getProgress() {
+    return progress;
+  }
+
+  public void setProgress(int progress) {
+    this.progress = progress;
   }
 
   @Override

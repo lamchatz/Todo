@@ -37,6 +37,7 @@ public class TaskService {
     dto.setCreationDate(task.getCreationDate());
     dto.setLastUpdatedDate(task.getLastUpdatedDate());
     dto.setCompletedDate(task.getCompletedDate());
+    dto.setProgress(task.getProgress());
     return dto;
   }
 
@@ -50,13 +51,14 @@ public class TaskService {
 
   private Task create(TaskDTO taskDTO) {
 
-    return taskRepository.save(new Task(taskDTO.getTitle(), taskDTO.getDescription()));
+    return taskRepository.save(new Task(taskDTO.getTitle(), taskDTO.getDescription(), taskDTO.getProgress()));
   }
 
   private Task update(TaskDTO taskDTO) {
     Task task = taskRepository.getReferenceById(taskDTO.getId());
 
     task.setDescription(taskDTO.getDescription());
+    task.setProgress(taskDTO.getProgress());
     return taskRepository.save(task);
   }
 
@@ -66,7 +68,11 @@ public class TaskService {
 
   public TaskDTO toggleTask(long id) {
     Task task = taskRepository.getReferenceById(id);
-    task.setCompleted(!task.isCompleted());
+    if (task.isCompleted()) {
+      task.setProgress(0);
+    } else {
+      task.setProgress(100);
+    }
 
     return theConvertedDTO(taskRepository.save(task));
   }

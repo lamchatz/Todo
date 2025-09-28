@@ -22,6 +22,10 @@ public class Task {
   private LocalDateTime creationDate;
   private LocalDateTime lastUpdatedDate;
   private LocalDateTime completedDate;
+  @Column(nullable = false, columnDefinition = "integer default 0")
+  private int progress;
+
+
 
   // Constructors
   protected Task() {
@@ -29,9 +33,10 @@ public class Task {
     lastUpdatedDate = LocalDateTime.now();
   }
 
-  public Task(String title, String description) {
+  public Task(String title, String description, int progress) {
     this.title = title;
     this.description = description;
+    setProgress(progress);
     creationDate = LocalDateTime.now();
     lastUpdatedDate = LocalDateTime.now();
   }
@@ -99,6 +104,15 @@ public class Task {
 
   public LocalDateTime getCompletedDate() {
     return completedDate;
+  }
+
+  public int getProgress() {
+    return progress;
+  }
+
+  public void setProgress(int progress) {
+    this.progress = progress;
+    setCompleted(progress == 100);
   }
 
   @Override

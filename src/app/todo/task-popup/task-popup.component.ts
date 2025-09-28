@@ -18,6 +18,7 @@ export class TaskPopupComponent implements OnChanges, OnInit {
   @Output() delete = new EventEmitter<number>();
 
   taskForm!: FormGroup;
+  progressValues = Array.from({ length: 11 }, (_, i) => i * 10); // [0,10,...100]
 
   ngOnInit() {
     this.initForm();
@@ -38,12 +39,14 @@ export class TaskPopupComponent implements OnChanges, OnInit {
       description: new FormControl(
         this.task?.description || '',
         Validators.required
-      )
+      ),
+      progress: new FormControl(this.task?.progress ?? 0)
     });
 
     // Disable description if task is completed
     if (!this.isNew && this.task?.completed) {
       this.taskForm.get('description')?.disable();
+      this.taskForm.get('progress')?.disable();
     }
   }
 
@@ -55,7 +58,7 @@ export class TaskPopupComponent implements OnChanges, OnInit {
     if (!this.isNew && this.task && 'id' in this.task) {
       this.save.emit({ id: this.task.id, ...formValue });
     } else if (this.isNew) {
-      this.save.emit({ ...formValue, completed: false });
+      this.save.emit({ ...formValue});
     }
   }
 
