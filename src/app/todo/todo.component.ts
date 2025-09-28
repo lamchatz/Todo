@@ -24,7 +24,6 @@ export class TodoComponent implements OnInit {
     this.fetchTasks();
   }
 
-  // Getters for incomplete/completed tasks
   get incompleteTasks(): Task[] {
     return this.tasks.filter(t => !t.completed);
   }
@@ -33,14 +32,12 @@ export class TodoComponent implements OnInit {
     return this.tasks.filter(t => t.completed);
   }
 
-  // Fetch all tasks from backend
   fetchTasks(): void {
     this.todoService.getTasks().subscribe((data: Task[]) => {
       this.tasks = data;
     });
   }
 
-  // Toggle task completion
   toggleTask(task: Task): void {
     const updated: Task = { ...task, completed: !task.completed };
     this.todoService.updateTask(updated).subscribe(res => {
@@ -48,30 +45,25 @@ export class TodoComponent implements OnInit {
     });
   }
 
-  // Open popup in view/edit mode
   openTask(task: Task) {
     this.isAdding = false;
     this.selectedTask = task;
     this.showTaskPopup = true;
   }
 
-  // Open popup in add mode
   openAddTask() {
     this.isAdding = true;
     this.selectedTask = {};
     this.showTaskPopup = true;
   }
 
-  // Close popup
   closePopup() {
     this.showTaskPopup = false;
     this.selectedTask = null;
   }
 
-  // Save a task (new or edited description)
   saveTask(task: Partial<Task>) {
     if ('id' in task) {
-      // Editing existing task
       const existing = this.tasks.find(t => t.id === task.id);
       if (existing) {
         const updated: Task = { ...existing, description: task.description! };
@@ -81,7 +73,6 @@ export class TodoComponent implements OnInit {
         });
       }
     } else {
-      // Adding new task
       this.todoService.addTask(task).subscribe(t => {
         this.tasks.push(t);
         this.closePopup();
@@ -89,7 +80,6 @@ export class TodoComponent implements OnInit {
     }
   }
 
-  // Delete a task
   deleteTask(id: number) {
     this.todoService.deleteTask(id).subscribe(() => {
       this.tasks = this.tasks.filter(t => t.id !== id);

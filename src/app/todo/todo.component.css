@@ -4,21 +4,6 @@
   font-family: Arial, sans-serif;
 }
 
-.add-task {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.add-task input {
-  flex: 1;
-  padding: 5px 10px;
-}
-
-.add-task button {
-  padding: 5px 10px;
-}
-
 .tasks {
   display: flex;
   justify-content: space-between;
@@ -41,39 +26,22 @@ ul {
   padding: 0;
 }
 
-.completed {
-  text-decoration: line-through;
-}
-
-/* Popup overlay */
-.popup {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
+.add-task-container {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+  justify-content: flex-end; /* right-align button */
+  margin-top: 20px;
 }
 
-/* Popup content box */
-.popup-content {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  width: 350px;
-  max-width: 90%;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+.add-task-container button {
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid #888;
+  background-color: #f0f0f0;
+  transition: background-color 0.2s;
 }
 
-.popup-content h3 {
-  margin-top: 0;
-}
-
-.popup-content button {
-  margin-top: 15px;
-  padding: 5px 10px;
+.add-task-container button:hover {
+  background-color: #e0e0e0;
 }

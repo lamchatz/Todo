@@ -48,10 +48,19 @@ textarea {
   resize: vertical;
 }
 
-.buttons {
+/* Add mode buttons (bottom-left) */
+.buttons.add-mode {
   display: flex;
   gap: 10px;
-  justify-content: flex-end;
+  justify-content: flex-start; /* left aligned */
+  margin-top: 10px;
+}
+
+/* View/edit mode buttons (right-aligned) */
+.buttons.view-mode {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end; /* right aligned */
   margin-top: 10px;
 }
 

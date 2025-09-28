@@ -1,7 +1,4 @@
 <div class="container">
-  <!-- Add Task button -->
-  <button (click)="openAddTask()">Add Task</button>
-
   <div class="tasks">
     <!-- Incomplete tasks -->
     <div class="task-list">
@@ -32,6 +29,11 @@
         </li>
       </ul>
     </div>
+  </div>
+
+  <!-- Add Task button below grids -->
+  <div class="add-task-container">
+    <button (click)="openAddTask()">Add Task</button>
   </div>
 
   <!-- Task popup -->

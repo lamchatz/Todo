@@ -10,7 +10,7 @@
       <label>Description:</label>
       <textarea [(ngModel)]="description" placeholder="Description"></textarea>
 
-      <div class="buttons">
+      <div class="buttons add-mode">
         <button (click)="onSave()">Add</button>
         <button (click)="onClose()">Cancel</button>
       </div>
@@ -25,7 +25,7 @@
 
       <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>
 
-      <div class="buttons">
+      <div class="buttons view-mode">
         <button *ngIf="!task.completed" (click)="onSave()">Save</button>
         <button (click)="onDelete()">Delete</button>
         <button (click)="onClose()">Close</button>
