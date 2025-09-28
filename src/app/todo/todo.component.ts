@@ -39,9 +39,8 @@ export class TodoComponent implements OnInit {
   }
 
   toggleTask(task: Task): void {
-    const updated: Task = { ...task, completed: !task.completed };
-    this.todoService.updateTask(updated).subscribe(res => {
-      task.completed = res.completed;
+    this.todoService.toggleTask(task.id).subscribe(() => {
+      this.fetchTasks();
     });
   }
 
@@ -63,22 +62,12 @@ export class TodoComponent implements OnInit {
   }
 
   saveTask(task: Partial<Task>) {
-    if ('id' in task) {
-      const existing = this.tasks.find(t => t.id === task.id);
-      if (existing) {
-        const updated: Task = { ...existing, description: task.description! };
-        this.todoService.updateTask(updated).subscribe(res => {
-          existing.description = res.description;
-          this.closePopup();
-        });
-      }
-    } else {
-      this.todoService.addTask(task).subscribe(t => {
-        this.tasks.push(t);
-        this.closePopup();
-      });
-    }
+    this.todoService.saveTask(task).subscribe((savedTask: Task) => {
+      this.fetchTasks();
+      this.closePopup();
+    });
   }
+
 
   deleteTask(id: number) {
     this.todoService.deleteTask(id).subscribe(() => {

@@ -1,0 +1,73 @@
+package todo;
+
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+@Service
+public class TaskService {
+
+  private final TaskRepository taskRepository;
+
+  public TaskService(TaskRepository taskRepository) {
+    this.taskRepository = taskRepository;
+  }
+
+  public Collection<TaskDTO> findAll() {
+    return theConvertedDTOs(taskRepository.findAll());
+  }
+
+  private Collection<TaskDTO> theConvertedDTOs(Collection<Task> tasks) {
+    Collection<TaskDTO> convertedDTOs = new ArrayList<>(tasks.size());
+
+    for (Task task : tasks) {
+      convertedDTOs.add(theConvertedDTO(task));
+    }
+
+    return convertedDTOs;
+  }
+
+  private TaskDTO theConvertedDTO(Task task) {
+    TaskDTO dto = new TaskDTO();
+    dto.setId(task.getId());
+    dto.setTitle(task.getTitle());
+    dto.setDescription(task.getDescription());
+    dto.setCompleted(task.isCompleted());
+    dto.setCreationDate(task.getCreationDate());
+    dto.setLastUpdatedDate(task.getLastUpdatedDate());
+    dto.setCompletedDate(task.getCompletedDate());
+    return dto;
+  }
+
+  public TaskDTO save(TaskDTO taskDTO) {
+    if (taskDTO.getId() == null) {
+      return theConvertedDTO(create(taskDTO));
+    }
+
+    return theConvertedDTO(update(taskDTO));
+  }
+
+  private Task create(TaskDTO taskDTO) {
+
+    return taskRepository.save(new Task(taskDTO.getTitle(), taskDTO.getDescription()));
+  }
+
+  private Task update(TaskDTO taskDTO) {
+    Task task = taskRepository.getReferenceById(taskDTO.getId());
+
+    task.setDescription(taskDTO.getDescription());
+    return taskRepository.save(task);
+  }
+
+  public void delete(long id) {
+    this.taskRepository.deleteById(id);
+  }
+
+  public TaskDTO toggleTask(long id) {
+    Task task = taskRepository.getReferenceById(id);
+    task.setCompleted(!task.isCompleted());
+
+    return theConvertedDTO(taskRepository.save(task));
+  }
+}

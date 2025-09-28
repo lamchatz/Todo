@@ -16,18 +16,17 @@ export class TodoService {
     return this.http.get<Task[]>(`${this.apiUrl}/getAllTasks`);
   }
 
-  // Create task
-  addTask(task: Partial<Task>): Observable<Task> {
-    return this.http.post<Task>(`${this.apiUrl}/createTask`, task);
-  }
-
-  // Update task: send whole task object in body
-  updateTask(task: Task): Observable<Task> {
-    return this.http.put<Task>(`${this.apiUrl}/updateTask`, task);
+  saveTask(task: Partial<Task>): Observable<Task> {
+    return this.http.post<Task>(`${this.apiUrl}/saveTask`, task);
   }
 
   // Delete task
   deleteTask(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/deleteTask/${id}`);
   }
+
+  toggleTask(id: number): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/toggleTask/${id}`, null);
+  }
+
 }

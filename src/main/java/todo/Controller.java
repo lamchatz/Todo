@@ -1,45 +1,46 @@
 package todo;
 
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Collection;
+
 @RestController
 @RequestMapping("/api/todos")
 public class Controller {
 
-  private final TaskRepository taskRepository;
+  private final TaskService taskService;
 
-  public Controller(TaskRepository taskRepository) {
-    this.taskRepository = taskRepository;
+  public Controller(TaskRepository taskRepository, TaskService taskService) {
+    this.taskService = taskService;
   }
 
   // GET all tasks
   @GetMapping("/getAllTasks")
-  public List<Task> getAllTasks() {
-    return taskRepository.findAll();
+  public Collection<TaskDTO> getAllTasks() {
+    return taskService.findAll();
   }
 
   // Create task
-  @PostMapping("/createTask")
-  public Task createTask(@RequestBody Task task) {
-    task.setCompleted(false);
-    return taskRepository.save(task);
-  }
-
-  // Update task: no id in URL, read from body
-  @PutMapping("/updateTask")
-  public Task updateTask(@RequestBody Task updatedTask) {
-    Task task = taskRepository.findById(updatedTask.getId())
-      .orElseThrow(() -> new RuntimeException("Task not found with id " + updatedTask.getId()));
-
-    task.setTitle(updatedTask.getTitle());
-    task.setDescription(updatedTask.getDescription());
-    task.setCompleted(updatedTask.isCompleted());
-    return taskRepository.save(task);
+  @PostMapping("/saveTask")
+  public TaskDTO saveTask(@RequestBody TaskDTO task) {
+    return taskService.save(task);
   }
 
   // Delete task (keep id in path)
   @DeleteMapping("/deleteTask/{id}")
   public void deleteTask(@PathVariable Long id) {
-    taskRepository.deleteById(id);
+    taskService.delete(id);
+  }
+
+  @PutMapping("/toggleTask/{id}")
+  public void toggleTask(@PathVariable Long id) {
+    taskService.toggleTask(id);
   }
 }

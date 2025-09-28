@@ -1,5 +1,6 @@
 package todo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,20 +15,25 @@ public class Task {
   private Long id;
 
   private String title;
+  @Column(columnDefinition = "TEXT")
   private String description;
   private boolean completed;
 
   private LocalDateTime creationDate;
+  private LocalDateTime lastUpdatedDate;
+  private LocalDateTime completedDate;
 
   // Constructors
-  public Task() {
+  protected Task() {
     creationDate = LocalDateTime.now();
+    lastUpdatedDate = LocalDateTime.now();
   }
 
   public Task(String title, String description) {
     this.title = title;
     this.description = description;
     creationDate = LocalDateTime.now();
+    lastUpdatedDate = LocalDateTime.now();
   }
 
   // Getters and Setters
@@ -53,6 +59,7 @@ public class Task {
 
   public void setDescription(String description) {
     this.description = description;
+    this.lastUpdatedDate = LocalDateTime.now();
   }
 
   public boolean isCompleted() {
@@ -61,6 +68,13 @@ public class Task {
 
   public void setCompleted(boolean completed) {
     this.completed = completed;
+    this.lastUpdatedDate = LocalDateTime.now();
+
+    if (completed) {
+      this.completedDate = LocalDateTime.now();
+    } else {
+      this.completedDate = null;
+    }
   }
 
   public LocalDateTime getCreationDate() {
@@ -69,6 +83,22 @@ public class Task {
 
   public void setCreationDate(LocalDateTime creationDate) {
     this.creationDate = creationDate;
+  }
+
+  public LocalDateTime getLastUpdatedDate() {
+    return lastUpdatedDate;
+  }
+
+  public void setLastUpdatedDate(LocalDateTime lastUpdatedDate) {
+    this.lastUpdatedDate = lastUpdatedDate;
+  }
+
+  public void setCompletedDate(LocalDateTime completedDate) {
+    this.completedDate = completedDate;
+  }
+
+  public LocalDateTime getCompletedDate() {
+    return completedDate;
   }
 
   @Override

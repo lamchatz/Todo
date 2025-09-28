@@ -3,5 +3,8 @@ export interface Task {
   title: string;
   description?: string;
   completed: boolean;
-  creationDate?: string; // ISO string from backend
+  creationDate?: string;
+  lastUpdatedDate?: string;
+  completedDate?: string;
+
 }
