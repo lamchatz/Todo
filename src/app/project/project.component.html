@@ -1,0 +1,10 @@
+<div class="projects-container">
+  <h3>Projects</h3>
+  <ul>
+    <li *ngFor="let project of projects">
+      {{ project.name }}
+    </li>
+  </ul>
+
+  <p *ngIf="projects.length === 0">To be continued...</p>
+</div>
