@@ -1,6 +1,7 @@
+// src/app/app.routes.ts
 import { Routes } from '@angular/router';
-import { TodoComponent } from './todo/todo.component';
+import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
-{ path: '', component: TodoComponent }, // default page
+  { path: '', component: HomeComponent }
 ];

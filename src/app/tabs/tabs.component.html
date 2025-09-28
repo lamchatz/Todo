@@ -1,0 +1,15 @@
+<div class="tabs">
+  <button *ngFor="let tab of tabs"
+          [class.active]="tab.key === activeTab"
+          (click)="selectTab(tab.key)">
+    {{ tab.label }}
+  </button>
+</div>
+
+<div class="tab-content">
+  <ng-container *ngFor="let tab of tabs">
+    <ng-container *ngIf="tab.key === activeTab">
+      <ng-container *ngTemplateOutlet="tab.template"></ng-container>
+    </ng-container>
+  </ng-container>
+</div>

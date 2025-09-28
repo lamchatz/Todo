@@ -1,0 +1,13 @@
+<div class="home-container">
+  <app-tabs [tabs]="tabs"></app-tabs>
+
+  <!-- Templates for tabs -->
+  <ng-template #tasksTemplate>
+    <app-todo></app-todo>
+  </ng-template>
+
+  <ng-template #projectsTemplate>
+    <h3>Projects</h3>
+    <p>To be continued</p>
+  </ng-template>
+</div>
