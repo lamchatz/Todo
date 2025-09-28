@@ -12,27 +12,33 @@ import { Task } from '../task.model';
 })
 export class TaskPopupComponent {
   @Input() task: Task | Partial<Task> | null = null;
-  @Input() isNew: boolean = false; // true when adding a new task
+  @Input() isNew: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Task>>();
+  @Output() delete = new EventEmitter<number>();
 
-  title: string = '';
   description: string = '';
 
   ngOnChanges() {
     if (this.task) {
-      this.title = this.task.title || '';
       this.description = this.task.description || '';
     }
   }
 
   onSave() {
-    if (!this.title.trim()) return;
-    this.save.emit({
-      title: this.title.trim(),
-      description: this.description.trim(),
-      completed: this.task && 'completed' in this.task ? this.task.completed : false
-    });
+    if (!this.task) return;
+
+    if (!this.isNew && 'id' in this.task) {
+      this.save.emit({ id: this.task.id, description: this.description });
+    } else if (this.isNew) {
+      this.save.emit({ title: (this.task as Partial<Task>).title, description: this.description, completed: false });
+    }
+  }
+
+  onDelete() {
+    if (this.task && 'id' in this.task) {
+      this.delete.emit(this.task.id);
+    }
   }
 
   onClose() {

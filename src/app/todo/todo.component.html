@@ -13,7 +13,7 @@
             [checked]="task.completed"
             (click)="$event.stopPropagation(); toggleTask(task)"
           />
-          Task #{{task.id}}: {{ task.title }}
+          Task #{{ task.id }}: {{ task.title }}
         </li>
       </ul>
     </div>
@@ -28,7 +28,7 @@
             [checked]="task.completed"
             (click)="$event.stopPropagation(); toggleTask(task)"
           />
-          <s>Task #{{task.id}}: {{ task.title }}</s>
+          Task #{{ task.id }}: {{ task.title }}
         </li>
       </ul>
     </div>
@@ -41,5 +41,6 @@
     [isNew]="isAdding"
     (close)="closePopup()"
     (save)="saveTask($event)"
+    (delete)="deleteTask($event)"
   ></app-task-popup>
 </div>

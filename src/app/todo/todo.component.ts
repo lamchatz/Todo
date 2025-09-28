@@ -48,14 +48,14 @@ export class TodoComponent implements OnInit {
     });
   }
 
-  // Open the popup in view mode
+  // Open popup in view/edit mode
   openTask(task: Task) {
     this.isAdding = false;
     this.selectedTask = task;
     this.showTaskPopup = true;
   }
 
-  // Open the popup in add mode
+  // Open popup in add mode
   openAddTask() {
     this.isAdding = true;
     this.selectedTask = {};
@@ -68,10 +68,31 @@ export class TodoComponent implements OnInit {
     this.selectedTask = null;
   }
 
-  // Save a new task from the popup form
+  // Save a task (new or edited description)
   saveTask(task: Partial<Task>) {
-    this.todoService.addTask(task).subscribe(t => {
-      this.tasks.push(t);
+    if ('id' in task) {
+      // Editing existing task
+      const existing = this.tasks.find(t => t.id === task.id);
+      if (existing) {
+        const updated: Task = { ...existing, description: task.description! };
+        this.todoService.updateTask(updated).subscribe(res => {
+          existing.description = res.description;
+          this.closePopup();
+        });
+      }
+    } else {
+      // Adding new task
+      this.todoService.addTask(task).subscribe(t => {
+        this.tasks.push(t);
+        this.closePopup();
+      });
+    }
+  }
+
+  // Delete a task
+  deleteTask(id: number) {
+    this.todoService.deleteTask(id).subscribe(() => {
+      this.tasks = this.tasks.filter(t => t.id !== id);
       this.closePopup();
     });
   }
