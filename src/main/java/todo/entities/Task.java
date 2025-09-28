@@ -1,25 +1,48 @@
-package todo;
+package todo.entities;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 
-public class TaskDTO {
+@Entity
+public class Task {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
   private String title;
+  @Column(columnDefinition = "TEXT")
   private String description;
   private boolean completed;
 
   private LocalDateTime creationDate;
   private LocalDateTime lastUpdatedDate;
   private LocalDateTime completedDate;
+  @Column(nullable = false, columnDefinition = "integer default 0")
   private int progress;
   private String project;
 
-  public TaskDTO() {
-      super();
+  // Constructors
+  protected Task() {
+    creationDate = LocalDateTime.now();
+    lastUpdatedDate = LocalDateTime.now();
   }
 
+  public Task(String title, String description, int progress, String project) {
+    this.title = title;
+    this.description = description;
+    this.project = project;
+
+    setProgress(progress);
+    creationDate = LocalDateTime.now();
+    lastUpdatedDate = LocalDateTime.now();
+  }
+
+  // Getters and Setters
   public Long getId() {
     return id;
   }
@@ -42,6 +65,7 @@ public class TaskDTO {
 
   public void setDescription(String description) {
     this.description = description;
+    this.lastUpdatedDate = LocalDateTime.now();
   }
 
   public boolean isCompleted() {
@@ -50,6 +74,13 @@ public class TaskDTO {
 
   public void setCompleted(boolean completed) {
     this.completed = completed;
+    this.lastUpdatedDate = LocalDateTime.now();
+
+    if (completed) {
+      this.completedDate = LocalDateTime.now();
+    } else {
+      this.completedDate = null;
+    }
   }
 
   public LocalDateTime getCreationDate() {
@@ -68,12 +99,12 @@ public class TaskDTO {
     this.lastUpdatedDate = lastUpdatedDate;
   }
 
-  public LocalDateTime getCompletedDate() {
-    return completedDate;
-  }
-
   public void setCompletedDate(LocalDateTime completedDate) {
     this.completedDate = completedDate;
+  }
+
+  public LocalDateTime getCompletedDate() {
+    return completedDate;
   }
 
   public int getProgress() {
@@ -82,6 +113,7 @@ public class TaskDTO {
 
   public void setProgress(int progress) {
     this.progress = progress;
+    setCompleted(progress == 100);
   }
 
   public String getProject() {
@@ -94,14 +126,14 @@ public class TaskDTO {
 
   @Override
   public final boolean equals(Object o) {
-    if (!(o instanceof TaskDTO taskDTO)) return false;
+    if (!(o instanceof Task task)) return false;
 
-    return Objects.equals(id, taskDTO.id) && title.equals(taskDTO.title);
+    return id.equals(task.id) && title.equals(task.title);
   }
 
   @Override
   public int hashCode() {
-    int result = Objects.hashCode(id);
+    int result = id.hashCode();
     result = 31 * result + title.hashCode();
     return result;
   }

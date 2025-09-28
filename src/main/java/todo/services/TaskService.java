@@ -1,7 +1,10 @@
-package todo;
+package todo.services;
 
+import todo.entities.Task;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import todo.repositories.TaskRepository;
+import todo.dtos.TaskDTO;
 
 import java.util.ArrayList;
 import java.util.Collection;

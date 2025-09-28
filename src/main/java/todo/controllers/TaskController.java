@@ -1,4 +1,4 @@
-package todo;
+package todo.controllers;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,16 +8,18 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import todo.dtos.TaskDTO;
+import todo.services.TaskService;
 
 import java.util.Collection;
 
 @RestController
 @RequestMapping("/api/todos")
-public class Controller {
+public class TaskController {
 
   private final TaskService taskService;
 
-  public Controller(TaskRepository taskRepository, TaskService taskService) {
+  public TaskController(TaskService taskService) {
     this.taskService = taskService;
   }
 
