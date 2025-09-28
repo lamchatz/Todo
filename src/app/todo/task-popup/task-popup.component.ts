@@ -1,37 +1,61 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { Task } from '../task.model';
 
 @Component({
   selector: 'app-task-popup',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './task-popup.component.html',
   styleUrls: ['./task-popup.component.css']
 })
-export class TaskPopupComponent {
+export class TaskPopupComponent implements OnChanges, OnInit {
   @Input() task: Task | Partial<Task> | null = null;
   @Input() isNew: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Task>>();
   @Output() delete = new EventEmitter<number>();
 
-  description: string = '';
+  taskForm!: FormGroup;
 
-  ngOnChanges() {
-    if (this.task) {
-      this.description = this.task.description || '';
+  ngOnInit() {
+    this.initForm();
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['task'] && this.task) {
+      this.initForm();
+    }
+  }
+
+  private initForm() {
+    this.taskForm = new FormGroup({
+      title: new FormControl(
+        this.task?.title || '',
+        this.isNew ? Validators.required : []
+      ),
+      description: new FormControl(
+        this.task?.description || '',
+        Validators.required
+      )
+    });
+
+    // Disable description if task is completed
+    if (!this.isNew && this.task?.completed) {
+      this.taskForm.get('description')?.disable();
     }
   }
 
   onSave() {
-    if (!this.task) return;
+    if (!this.taskForm.valid) return;
 
-    if (!this.isNew && 'id' in this.task) {
-      this.save.emit({ id: this.task.id, description: this.description });
+    const formValue = this.taskForm.getRawValue(); // includes disabled controls
+
+    if (!this.isNew && this.task && 'id' in this.task) {
+      this.save.emit({ id: this.task.id, ...formValue });
     } else if (this.isNew) {
-      this.save.emit({ title: (this.task as Partial<Task>).title, description: this.description, completed: false });
+      this.save.emit({ ...formValue, completed: false });
     }
   }
 

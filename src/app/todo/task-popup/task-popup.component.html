@@ -2,37 +2,49 @@
   <div class="popup-content">
     <h3>{{ isNew ? 'Add Task' : 'Task Details' }}</h3>
 
-    <!-- Add mode -->
-    <div *ngIf="isNew; else viewOrEditMode">
-      <label>Title:</label>
-      <input type="text" [(ngModel)]="task.title" placeholder="Title" />
+    <form [formGroup]="taskForm" (ngSubmit)="onSave()">
 
-      <label>Description:</label>
-      <textarea [(ngModel)]="description" placeholder="Description"></textarea>
+      <!-- Add mode -->
+      <div *ngIf="isNew; else viewOrEditMode">
+        <label>Title:</label>
+        <input type="text" formControlName="title" placeholder="Title" />
+        <div class="error" *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+          Title is required
+        </div>
 
-      <div class="buttons add-mode">
-        <button (click)="onSave()">Add</button>
-        <button (click)="onClose()">Cancel</button>
+        <label>Description:</label>
+        <textarea formControlName="description" placeholder="Description"></textarea>
+        <div class="error" *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
+          Description is required
+        </div>
+
+        <div class="buttons add-mode">
+          <button type="submit" [disabled]="taskForm.invalid">Add</button>
+          <button type="button" (click)="onClose()">Cancel</button>
+        </div>
       </div>
-    </div>
 
-    <!-- View/edit mode -->
-    <ng-template #viewOrEditMode>
-      <p><strong>Title:</strong> Task #{{ task.id }}: {{ task.title }}</p>
+      <!-- View/edit mode -->
+      <ng-template #viewOrEditMode>
+        <p><strong>Title:</strong> Task #{{ task.id }}: {{ task.title }}</p>
 
-      <label>Description:</label>
-      <textarea [(ngModel)]="description" [readonly]="task.completed"></textarea>
+        <label>Description:</label>
+        <textarea formControlName="description" [readonly]="task.completed"></textarea>
+        <div class="error" *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
+          Description is required
+        </div>
 
-      <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>
-      <p *ngIf="!task.completed"><strong>Last Updated at:</strong> {{ task.lastUpdatedDate | date:'short' }}</p>
-      <p *ngIf="task.completed"><strong>Completed at:</strong> {{ task.completedDate | date:'short' }}</p>
+        <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>
+        <p *ngIf="!task.completed"><strong>Last Updated at:</strong> {{ task.lastUpdatedDate | date:'short' }}</p>
+        <p *ngIf="task.completed"><strong>Completed at:</strong> {{ task.completedDate | date:'short' }}</p>
 
+        <div class="buttons view-mode">
+          <button *ngIf="!task.completed" type="submit" [disabled]="taskForm.invalid">Save</button>
+          <button type="button" (click)="onDelete()">Delete</button>
+          <button type="button" (click)="onClose()">Close</button>
+        </div>
+      </ng-template>
 
-      <div class="buttons view-mode">
-        <button *ngIf="!task.completed" (click)="onSave()">Save</button>
-        <button (click)="onDelete()">Delete</button>
-        <button (click)="onClose()">Close</button>
-      </div>
-    </ng-template>
+    </form>
   </div>
 </div>
