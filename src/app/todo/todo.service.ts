@@ -1,12 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Task } from './task.model';
 
-export interface Task {
-  id: number;
-  title: string;
-  completed: boolean;
-}
 
 @Injectable({
   providedIn: 'root'   // <-- tells Angular how to inject it
@@ -20,11 +16,15 @@ export class TodoService {
     return this.http.get<Task[]>(this.apiUrl);
   }
 
-  addTask(title: string): Observable<Task> {
-    return this.http.post<Task>(this.apiUrl, { title });
-  }
+ addTask(task: Partial<Task>): Observable<Task> {
+   return this.http.post<Task>(this.apiUrl, task);
+ }
 
   updateTask(task: Task): Observable<Task> {
     return this.http.put<Task>(`${this.apiUrl}/${task.id}`, task);
+  }
+
+  deleteTask(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

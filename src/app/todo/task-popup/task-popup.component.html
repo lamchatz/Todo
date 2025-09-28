@@ -1,0 +1,29 @@
+<div class="popup" *ngIf="task">
+  <div class="popup-content">
+    <h3>{{ isNew ? 'Add Task' : 'Task Details' }}</h3>
+
+    <!-- Editable form if adding -->
+    <div *ngIf="isNew; else viewMode">
+      <label>Title:</label>
+      <input type="text" [(ngModel)]="title" placeholder="Title" />
+
+      <label>Description:</label>
+      <textarea [(ngModel)]="description" placeholder="Description"></textarea>
+
+      <div class="buttons">
+        <button (click)="onSave()">Add</button>
+        <button (click)="onClose()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- View-only if not adding -->
+    <ng-template #viewMode>
+      <p><strong>Title:</strong>Task #{{task.id}}: {{ task.title }}</p>
+      <p><strong>Description:</strong> {{ task.description || 'No description' }}</p>
+      <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>
+      <div class="buttons">
+        <button (click)="onClose()">Close</button>
+      </div>
+    </ng-template>
+  </div>
+</div>

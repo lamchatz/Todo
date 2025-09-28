@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.time.LocalDateTime;
+
 @Entity
 public class Task {
   @Id
@@ -12,15 +14,20 @@ public class Task {
   private Long id;
 
   private String title;
-
+  private String description;
   private boolean completed;
 
-  // Constructors
-  public Task() {}
+  private LocalDateTime creationDate;
 
-  public Task(String title, boolean completed) {
+  // Constructors
+  public Task() {
+    creationDate = LocalDateTime.now();
+  }
+
+  public Task(String title, String description) {
     this.title = title;
-    this.completed = completed;
+    this.description = description;
+    creationDate = LocalDateTime.now();
   }
 
   // Getters and Setters
@@ -33,11 +40,19 @@ public class Task {
   }
 
   public String getTitle() {
-    return "Task #" + id + ": " + title;
+    return title;
   }
 
   public void setTitle(String title) {
     this.title = title;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
   }
 
   public boolean isCompleted() {
@@ -46,5 +61,27 @@ public class Task {
 
   public void setCompleted(boolean completed) {
     this.completed = completed;
+  }
+
+  public LocalDateTime getCreationDate() {
+    return creationDate;
+  }
+
+  public void setCreationDate(LocalDateTime creationDate) {
+    this.creationDate = creationDate;
+  }
+
+  @Override
+  public final boolean equals(Object o) {
+    if (!(o instanceof Task task)) return false;
+
+    return id.equals(task.id) && title.equals(task.title);
+  }
+
+  @Override
+  public int hashCode() {
+    int result = id.hashCode();
+    result = 31 * result + title.hashCode();
+    return result;
   }
 }

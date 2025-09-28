@@ -18,5 +18,5 @@ target/
 *.iws
 *.iml
 *.ipr
-### VS Code ###
-.vscode/
+.angular
+node_modules
