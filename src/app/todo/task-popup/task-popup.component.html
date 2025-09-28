@@ -19,9 +19,10 @@
         </div>
 
         <label>Progress:</label>
-        <select formControlName="progress">
-          <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
-        </select>
+        <span>{{ taskForm.get('progress')?.value }}%</span>
+
+        <label>Project:</label>
+        <span>{{ taskForm.get('project')?.value }}%</span>
 
         <div class="buttons add-mode">
           <button type="submit" [disabled]="taskForm.invalid">Add</button>
@@ -39,10 +40,20 @@
           Description is required
         </div>
 
-        <label>Progress:</label>
-        <select formControlName="progress" [disabled]="!!task.completed">
-          <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
-        </select>
+        <div class="form-group">
+          <label>Progress</label>
+          <select formControlName="progress">
+            <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Project</label>
+          <select formControlName="project" [disabled]="!!task.completed">
+            <option *ngFor="let value of projects" [value]="value">{{ value }}</option>
+          </select>
+        </div>
+
 
         <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>
         <p *ngIf="!task.completed"><strong>Last Updated at:</strong> {{ task.lastUpdatedDate | date:'short' }}</p>

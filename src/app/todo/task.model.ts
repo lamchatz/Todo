@@ -7,4 +7,5 @@ export interface Task {
   lastUpdatedDate?: string;
   completedDate?: string;
   progress?: number;
+  project?: string;
 }

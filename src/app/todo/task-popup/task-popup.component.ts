@@ -10,55 +10,55 @@ import { Task } from '../task.model';
   templateUrl: './task-popup.component.html',
   styleUrls: ['./task-popup.component.css']
 })
-export class TaskPopupComponent implements OnChanges, OnInit {
+export class TaskPopupComponent implements OnChanges {
   @Input() task: Task | Partial<Task> | null = null;
   @Input() isNew: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Task>>();
   @Output() delete = new EventEmitter<number>();
 
-  taskForm!: FormGroup;
-  progressValues = Array.from({ length: 11 }, (_, i) => i * 10); // [0,10,...100]
+  taskForm: FormGroup = new FormGroup({
+    title: new FormControl('', this.isNew ? Validators.required : []),
+    description: new FormControl('', Validators.required),
+    progress: new FormControl(0),
+    project: new FormControl('')
+  });
 
-  ngOnInit() {
-    this.initForm();
-  }
+  progressValues = Array.from({ length: 11 }, (_, i) => i * 10);
+  projects = ['No Project', 'TODO', 'Recipe', 'Weight Tracker', 'Card Game'];
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['task'] && this.task) {
-      this.initForm();
-    }
-  }
+      // Instead of recreating the FormGroup, just patch the values
+      this.taskForm.patchValue({
+        title: this.task.title || '',
+        description: this.task.description || '',
+        progress: this.task.progress ?? 0,
+        project: this.task.project || 'No Project'
+      });
 
-  private initForm() {
-    this.taskForm = new FormGroup({
-      title: new FormControl(
-        this.task?.title || '',
-        this.isNew ? Validators.required : []
-      ),
-      description: new FormControl(
-        this.task?.description || '',
-        Validators.required
-      ),
-      progress: new FormControl(this.task?.progress ?? 0)
-    });
-
-    // Disable description if task is completed
-    if (!this.isNew && this.task?.completed) {
-      this.taskForm.get('description')?.disable();
-      this.taskForm.get('progress')?.disable();
+      // Disable fields if completed
+      if (!this.isNew && this.task.completed) {
+        this.taskForm.get('description')?.disable();
+        this.taskForm.get('progress')?.disable();
+        this.taskForm.get('project')?.disable();
+      } else {
+        this.taskForm.get('description')?.enable();
+        this.taskForm.get('progress')?.enable();
+        this.taskForm.get('project')?.enable();
+      }
     }
   }
 
   onSave() {
     if (!this.taskForm.valid) return;
 
-    const formValue = this.taskForm.getRawValue(); // includes disabled controls
+    const formValue = this.taskForm.getRawValue();
 
     if (!this.isNew && this.task && 'id' in this.task) {
       this.save.emit({ id: this.task.id, ...formValue });
     } else if (this.isNew) {
-      this.save.emit({ ...formValue});
+      this.save.emit({ ...formValue });
     }
   }
 

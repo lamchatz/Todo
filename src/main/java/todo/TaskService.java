@@ -1,5 +1,6 @@
 package todo;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public class TaskService {
   }
 
   public Collection<TaskDTO> findAll() {
-    return theConvertedDTOs(taskRepository.findAll());
+    return theConvertedDTOs(taskRepository.findAll(Sort.by(Sort.Direction.ASC, "id")));
   }
 
   private Collection<TaskDTO> theConvertedDTOs(Collection<Task> tasks) {
@@ -38,6 +39,7 @@ public class TaskService {
     dto.setLastUpdatedDate(task.getLastUpdatedDate());
     dto.setCompletedDate(task.getCompletedDate());
     dto.setProgress(task.getProgress());
+    dto.setProject(task.getProject());
     return dto;
   }
 
@@ -51,7 +53,7 @@ public class TaskService {
 
   private Task create(TaskDTO taskDTO) {
 
-    return taskRepository.save(new Task(taskDTO.getTitle(), taskDTO.getDescription(), taskDTO.getProgress()));
+    return taskRepository.save(new Task(taskDTO.getTitle(), taskDTO.getDescription(), taskDTO.getProgress(), taskDTO.getProject()));
   }
 
   private Task update(TaskDTO taskDTO) {
@@ -59,6 +61,7 @@ public class TaskService {
 
     task.setDescription(taskDTO.getDescription());
     task.setProgress(taskDTO.getProgress());
+    task.setProject(taskDTO.getProject());
     return taskRepository.save(task);
   }
 
