@@ -2,10 +2,8 @@ package todo;
 
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-import java.util.Optional;
-
 @RestController
-@RequestMapping("/api/todos") // base path for all endpoints
+@RequestMapping("/api/todos")
 public class Controller {
 
   private final TaskRepository taskRepository;
@@ -14,39 +12,33 @@ public class Controller {
     this.taskRepository = taskRepository;
   }
 
-  // Get all tasks
-  @GetMapping
+  // GET all tasks
+  @GetMapping("/getAllTasks")
   public List<Task> getAllTasks() {
     return taskRepository.findAll();
   }
 
-  // Get a single task by ID
-  @GetMapping("/{id}")
-  public Task getTaskById(@PathVariable Long id) {
-    return taskRepository.findById(id)
-      .orElseThrow(() -> new RuntimeException("Task not found with id " + id));
-  }
-
-  // Create a new task
-  @PostMapping
+  // Create task
+  @PostMapping("/createTask")
   public Task createTask(@RequestBody Task task) {
-    task.setCompleted(false); // default new tasks to incomplete
+    task.setCompleted(false);
     return taskRepository.save(task);
   }
 
-  // Update a task
-  @PutMapping("/{id}")
-  public Task updateTask(@PathVariable Long id, @RequestBody Task updatedTask) {
-    Task task = taskRepository.findById(id)
-      .orElseThrow(() -> new RuntimeException("Task not found with id " + id));
+  // Update task: no id in URL, read from body
+  @PutMapping("/updateTask")
+  public Task updateTask(@RequestBody Task updatedTask) {
+    Task task = taskRepository.findById(updatedTask.getId())
+      .orElseThrow(() -> new RuntimeException("Task not found with id " + updatedTask.getId()));
 
     task.setTitle(updatedTask.getTitle());
+    task.setDescription(updatedTask.getDescription());
     task.setCompleted(updatedTask.isCompleted());
     return taskRepository.save(task);
   }
 
-  // Delete a task
-  @DeleteMapping("/{id}")
+  // Delete task (keep id in path)
+  @DeleteMapping("/deleteTask/{id}")
   public void deleteTask(@PathVariable Long id) {
     taskRepository.deleteById(id);
   }
