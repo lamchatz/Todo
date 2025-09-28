@@ -1,0 +1,50 @@
+<div class="popup" *ngIf="project">
+  <div class="popup-content">
+    <h3>{{ isNew ? 'Add Project' : 'Project Details' }}</h3>
+
+    <form [formGroup]="projectForm" (ngSubmit)="onSave()">
+
+      <!-- Add mode -->
+      <div *ngIf="isNew; else viewOrEditMode">
+        <label>Name:</label>
+        <input type="text" formControlName="name" placeholder="name" />
+        <div class="error" *ngIf="projectForm.get('name')?.invalid && projectForm.get('name')?.touched">
+          Name is required
+        </div>
+
+        <label>Description:</label>
+        <textarea formControlName="description" placeholder="Description"></textarea>
+        <div class="error" *ngIf="projectForm.get('description')?.invalid && projectForm.get('description')?.touched">
+          Description is required
+        </div>
+
+        <div class="buttons add-mode">
+          <button type="submit" [disabled]="projectForm.invalid">Add</button>
+          <button type="button" (click)="onClose()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- View/edit mode -->
+      <ng-template #viewOrEditMode>
+        <p><strong>Name:</strong> {{ project.name }}</p>
+
+        <label>Description:</label>
+        <textarea formControlName="description"></textarea>
+        <div class="error" *ngIf="projectForm.get('description')?.invalid && projectForm.get('description')?.touched">
+          Description is required
+        </div>
+
+<!--        <p><strong>Created at:</strong> {{ task.creationDate | date:'short' }}</p>-->
+<!--        <p *ngIf="!task.completed"><strong>Last Updated at:</strong> {{ task.lastUpdatedDate | date:'short' }}</p>-->
+<!--        <p *ngIf="task.completed"><strong>Completed at:</strong> {{ task.completedDate | date:'short' }}</p>-->
+
+        <div class="buttons view-mode">
+          <button type="submit" >Save</button>
+          <button type="button" (click)="onDelete()">Delete</button>
+          <button type="button" (click)="onClose()">Close</button>
+        </div>
+      </ng-template>
+
+    </form>
+  </div>
+</div>

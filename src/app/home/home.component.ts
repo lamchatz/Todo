@@ -27,7 +27,7 @@ export class HomeComponent {
 
   onTabChange(tabKey: string) {
     if (tabKey === 'projects' && this.projectComponent) {
-      this.projectComponent.loadProjects();
+      this.projectComponent.fetchProjects();
     }
   }
 }

@@ -15,4 +15,12 @@ export class ProjectService {
     return this.http.get<Project[]>(`${this.apiUrl}/getAllProjects`);
   }
 
+  saveProject(task: Partial<Project>): Observable<Project> {
+    return this.http.post<Project>(`${this.apiUrl}/saveProject`, task);
+  }
+
+  deleteProject(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/deleteProject/${id}`);
+  }
+
 }

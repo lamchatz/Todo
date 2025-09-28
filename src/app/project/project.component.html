@@ -1,10 +1,23 @@
 <div class="projects-container">
   <h3>Projects</h3>
   <ul>
-    <li *ngFor="let project of projects">
+    <li *ngFor="let project of projects" (click)="openProject(project)">
       {{ project.name }}
     </li>
   </ul>
 
-  <p *ngIf="projects.length === 0">To be continued...</p>
+  <p *ngIf="projects.length === 0">No Projects are available</p>
+
+  <div class="add-project-container">
+    <button (click)="openAddProject()">Add Project</button>
+  </div>
+
+  <app-project-popup
+    *ngIf="showProjectPopup"
+    [project]="selectedProject"
+    [isNew]="isAdding"
+    (close)="closePopup()"
+    (save)="saveProject($event)"
+    (delete)="deleteProject($event)"
+  ></app-project-popup>
 </div>

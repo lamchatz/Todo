@@ -2,7 +2,9 @@ package todo.services;
 
 import org.springframework.stereotype.Service;
 import todo.dtos.ProjectDTO;
+import todo.dtos.TaskDTO;
 import todo.entities.Project;
+import todo.entities.Task;
 import todo.repositories.ProjectRepository;
 
 import java.util.ArrayList;
@@ -39,4 +41,29 @@ public class ProjectService {
 
     return dto;
   }
+
+  public ProjectDTO save(ProjectDTO taskDTO) {
+    if (taskDTO.getId() == null) {
+      return theConvertedDTO(create(taskDTO));
+    }
+
+    return theConvertedDTO(update(taskDTO));
+  }
+
+  private Project create(ProjectDTO taskDTO) {
+
+    return projectRepository.save(new Project(taskDTO.getName(), taskDTO.getDescription()));
+  }
+
+  private Project update(ProjectDTO taskDTO) {
+    Project task = projectRepository.getReferenceById(taskDTO.getId());
+
+    task.setDescription(taskDTO.getDescription());
+    return projectRepository.save(task);
+  }
+
+  public void delete(long id) {
+    this.projectRepository.deleteById(id);
+  }
+
 }
