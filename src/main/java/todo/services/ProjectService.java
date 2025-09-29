@@ -11,6 +11,8 @@ import todo.repositories.ProjectRepository;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 
 @Service
 public class ProjectService {
@@ -47,19 +49,27 @@ public class ProjectService {
 
   private void setTasksInfo(ProjectDTO projectDTO, Collection<Task> tasks) {
     int total = tasks.size();
-    int completed = 0;
-    Collection<TaskDTO> taskDTOs = new ArrayList<>(total);
+    int completedCount = 0;
 
-    for (Task task : tasks) {
+    // Sort tasks: incomplete first, then completed by completedDate ascending
+    List<Task> sortedTasks = tasks.stream()
+      .sorted(Comparator
+        .comparing(Task::isCompleted) // incomplete (false) first
+        .thenComparing(Task::getCompletedDate, Comparator.nullsLast(Comparator.naturalOrder())) // completedDate asc
+        .thenComparing(Task::getId)) // tie-breaker: id asc
+      .toList();
+
+    Collection<TaskDTO> taskDTOs = new ArrayList<>(total);
+    for (Task task : sortedTasks) {
       taskDTOs.add(task.toDTO());
       if (task.isCompleted()) {
-        completed++;
+        completedCount++;
       }
     }
 
     projectDTO.setTasks(taskDTOs);
-    projectDTO.setCompleted(completed);
-    projectDTO.setIncompleted(total - completed);
+    projectDTO.setCompleted(completedCount);
+    projectDTO.setIncompleted(total - completedCount);
     projectDTO.setTotal(total);
   }
 

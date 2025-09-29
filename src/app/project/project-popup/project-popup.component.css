@@ -78,6 +78,29 @@ textarea {
   color: #555;
 }
 
+.tasks-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  position: sticky;   /* Makes the label stick to the top */
+  top: 0;             /* Stick to the top of the scroll container */
+  background: white;  /* So it doesn’t overlay with content */
+  z-index: 1;         /* Ensure it’s above the tasks */
+  padding: 2px 0;     /* Optional spacing */
+}
+
+.tasks-grid-wrapper {
+  max-height: 200px;   /* Scrollable height */
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  padding: 5px;
+}
+
 
 /* Add mode buttons (bottom-left) */
 .buttons.add-mode {
