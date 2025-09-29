@@ -24,7 +24,6 @@ export class ProjectPopupComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['project'] && this.project) {
-      // Instead of recreating the FormGroup, just patch the values
       this.projectForm.patchValue({
         name: this.project.name || '',
         description: this.project.description || ''

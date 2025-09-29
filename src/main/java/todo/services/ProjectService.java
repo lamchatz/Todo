@@ -3,8 +3,10 @@ package todo.services;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import todo.dtos.ProjectDTO;
-import todo.dtos.ProjectDisplayDTO;
+import todo.dtos.DisplayDTO;
+import todo.dtos.TaskDTO;
 import todo.entities.Project;
+import todo.entities.Task;
 import todo.repositories.ProjectRepository;
 
 import java.util.ArrayList;
@@ -38,9 +40,21 @@ public class ProjectService {
     dto.setId(project.getId());
     dto.setName(project.getName());
     dto.setDescription(project.getDescription());
+    dto.setTasks(theConvertedTabs(project.getTasks()));
 
-    return dto;
+   return dto;
   }
+
+  private Collection<TaskDTO> theConvertedTabs(Collection<Task> tasks) {
+    Collection<TaskDTO> taskDTOs = new ArrayList<>(tasks.size());
+
+    for (Task task : tasks) {
+      taskDTOs.add(task.toDTO());
+    }
+
+    return taskDTOs;
+  }
+
 
   public ProjectDTO save(ProjectDTO taskDTO) {
     if (taskDTO.getId() == null) {
@@ -66,12 +80,12 @@ public class ProjectService {
     this.projectRepository.deleteById(id);
   }
 
-  public Collection<ProjectDisplayDTO> getDisplayProjects() {
+  public Collection<DisplayDTO> getDisplayProjects() {
     Collection<Project> projects = projectRepository.findAll(Sort.by(Sort.Direction.ASC, "name"));
-    Collection<ProjectDisplayDTO> dtos = new ArrayList<>(projects.size());
+    Collection<DisplayDTO> dtos = new ArrayList<>(projects.size());
 
     for (Project project : projects) {
-      dtos.add(new ProjectDisplayDTO(project.getId(), project.getName()));
+      dtos.add(new DisplayDTO(project.getId(), project.getName()));
     }
 
     return dtos;

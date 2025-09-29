@@ -1,14 +1,14 @@
 package todo.dtos;
 
-public class ProjectDisplayDTO {
+public class DisplayDTO {
   private long id;
   private String name;
 
-  public ProjectDisplayDTO() {
+  public DisplayDTO() {
     super();
   }
 
-  public ProjectDisplayDTO(long id, String name) {
+  public DisplayDTO(long id, String name) {
     this.id = id;
     this.name = name;
   }
@@ -31,7 +31,7 @@ public class ProjectDisplayDTO {
 
   @Override
   public final boolean equals(Object o) {
-    if (!(o instanceof ProjectDisplayDTO that)) return false;
+    if (!(o instanceof DisplayDTO that)) return false;
 
     return id == that.id && name.equals(that.name);
   }

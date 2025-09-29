@@ -1,9 +1,13 @@
 package todo.dtos;
 
+import java.util.Collection;
+
 public class ProjectDTO {
   private Long id;
   private String name;
   private String description;
+  private Collection<TaskDTO> tasks;
+
 
   public ProjectDTO() {
     super();
@@ -31,6 +35,14 @@ public class ProjectDTO {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public Collection<TaskDTO> getTasks() {
+    return tasks;
+  }
+
+  public void setTasks(Collection<TaskDTO> tasks) {
+    this.tasks = tasks;
   }
 
   @Override

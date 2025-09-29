@@ -30,36 +30,18 @@ public class TaskService {
     Collection<TaskDTO> convertedDTOs = new ArrayList<>(tasks.size());
 
     for (Task task : tasks) {
-      convertedDTOs.add(theConvertedDTO(task));
+      convertedDTOs.add(task.toDTO());
     }
 
     return convertedDTOs;
   }
 
-  private TaskDTO theConvertedDTO(Task task) {
-    TaskDTO dto = new TaskDTO();
-    dto.setId(task.getId());
-    dto.setTitle(task.getTitle());
-    dto.setDescription(task.getDescription());
-    dto.setCompleted(task.isCompleted());
-    dto.setCreationDate(task.getCreationDate());
-    dto.setLastUpdatedDate(task.getLastUpdatedDate());
-    dto.setCompletedDate(task.getCompletedDate());
-    dto.setProgress(task.getProgress());
-
-    Project project = task.getProject();
-    if (project != null) {
-      dto.setProject(project.getId());
-    }
-    return dto;
-  }
-
   public TaskDTO save(TaskDTO taskDTO) {
     if (taskDTO.getId() == null) {
-      return theConvertedDTO(create(taskDTO));
+      return create(taskDTO).toDTO();
     }
 
-    return theConvertedDTO(update(taskDTO));
+    return update(taskDTO).toDTO();
   }
 
   private Task create(TaskDTO taskDTO) {
@@ -97,6 +79,6 @@ public class TaskService {
       task.setProgress(100);
     }
 
-    return theConvertedDTO(taskRepository.save(task));
+    return taskRepository.save(task).toDTO();
   }
 }

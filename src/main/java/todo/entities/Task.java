@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import todo.dtos.TaskDTO;
 
 import java.time.LocalDateTime;
 
@@ -141,5 +142,22 @@ public class Task {
     int result = id.hashCode();
     result = 31 * result + title.hashCode();
     return result;
+  }
+
+  public TaskDTO toDTO() {
+    TaskDTO dto = new TaskDTO();
+    dto.setId(this.getId());
+    dto.setTitle(this.getTitle());
+    dto.setDescription(this.getDescription());
+    dto.setCompleted(this.isCompleted());
+    dto.setCreationDate(this.getCreationDate());
+    dto.setLastUpdatedDate(this.getLastUpdatedDate());
+    dto.setCompletedDate(this.getCompletedDate());
+    dto.setProgress(this.getProgress());
+
+    if (project != null) {
+      dto.setProject(project.getId());
+    }
+    return dto;
   }
 }

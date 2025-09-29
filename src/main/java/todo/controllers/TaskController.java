@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import todo.dtos.ProjectDisplayDTO;
+import todo.dtos.DisplayDTO;
 import todo.dtos.TaskDTO;
 import todo.services.ProjectService;
 import todo.services.TaskService;
@@ -48,7 +48,7 @@ public class TaskController {
   }
 
   @GetMapping("/loadProjects")
-  public Collection<ProjectDisplayDTO> loadProjects() {
+  public Collection<DisplayDTO> loadProjects() {
     return projectService.getDisplayProjects();
   }
 }

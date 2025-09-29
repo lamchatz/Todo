@@ -48,6 +48,37 @@ textarea {
   resize: vertical;
 }
 
+.tasks-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.task-item {
+  padding: 6px;
+  font-size: 13px;
+  background: #f9f9f9;
+  border-radius: 6px;
+}
+
+.task-item .completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.task-item .status {
+  font-size: 12px;
+  margin-left: 4px;
+  color: #555;
+}
+
+
 /* Add mode buttons (bottom-left) */
 .buttons.add-mode {
   display: flex;

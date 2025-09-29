@@ -72,6 +72,10 @@ public class Project {
     task.setProject(null);
   }
 
+  public Collection<Task> getTasks() {
+    return tasks;
+  }
+
   @Override
   public final boolean equals(Object o) {
     if (!(o instanceof Project project)) return false;
