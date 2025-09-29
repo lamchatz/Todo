@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Task } from './task.model';
-import { DisplayProject } from './displayProject.model';
+import { Task } from '../models/task.model';
+import { Display } from '../models/display.model';
 
 @Injectable({
   providedIn: 'root'
@@ -28,8 +28,8 @@ export class TodoService {
     return this.http.put<void>(`${this.apiUrl}/toggleTask/${id}`, null);
   }
 
-  loadProjects(): Observable<DisplayProject[]> {
-    return this.http.get<DisplayProject[]>(`${this.apiUrl}/loadProjects`);
+  loadProjects(): Observable<Display[]> {
+    return this.http.get<Display[]>(`${this.apiUrl}/loadProjects`);
   }
 
 }

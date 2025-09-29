@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TodoService } from './todo.service';
-import { Task } from './task.model';
-import { DisplayProject } from './displayProject.model';
+import { Task } from '../models/task.model';
+import { Display } from '../models/display.model';
 import { TaskPopupComponent } from './task-popup/task-popup.component';
 
 @Component({
@@ -15,7 +15,7 @@ import { TaskPopupComponent } from './task-popup/task-popup.component';
 })
 export class TodoComponent implements OnInit {
   tasks: Task[] = [];
-  projects: DisplayProject[] = [];
+  projects: Display[] = [];
   selectedTask: Task | Partial<Task> | null = null;
   showTaskPopup: boolean = false;
   isAdding: boolean = false;
@@ -80,7 +80,7 @@ export class TodoComponent implements OnInit {
   }
 
   loadProjects() {
-    this.todoService.loadProjects().subscribe((data: DisplayProject[]) => {
+    this.todoService.loadProjects().subscribe((data: Display[]) => {
           this.projects = data;
           this.projects.unshift({id: -1, name: 'No Project'});
     });

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProjectService } from './project.service';
-import { Project } from './project.model';
+import { Project } from '../models/project.model';
 import { ProjectPopupComponent } from './project-popup/project-popup.component';
 
 @Component({
@@ -18,7 +18,7 @@ export class ProjectComponent implements OnInit {
   showProjectPopup: boolean = false;
   isAdding: boolean = false;
 
-  constructor(private projectService: ProjectService) {}
+  constructor(private readonly projectService: ProjectService) {}
 
   ngOnInit(): void {
     this.fetchProjects();

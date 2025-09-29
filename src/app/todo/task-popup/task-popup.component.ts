@@ -1,8 +1,8 @@
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
-import { Task } from '../task.model';
-import { DisplayProject } from '../displayProject.model';
+import { Task } from '../../models/task.model';
+import { Display } from '../../models/display.model';
 
 @Component({
   selector: 'app-task-popup',
@@ -13,7 +13,7 @@ import { DisplayProject } from '../displayProject.model';
 })
 export class TaskPopupComponent implements OnChanges {
   @Input() task: Task | Partial<Task> | null = null;
-  @Input() projects: DisplayProject[] | null = null;
+  @Input() projects: Display[] | null = null;
   @Input() isNew: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Task>>();
