@@ -14,7 +14,7 @@ public class TaskDTO {
   private LocalDateTime lastUpdatedDate;
   private LocalDateTime completedDate;
   private int progress;
-  private String project;
+  private Long project;
 
   public TaskDTO() {
       super();
@@ -84,11 +84,11 @@ public class TaskDTO {
     this.progress = progress;
   }
 
-  public String getProject() {
+  public Long getProject() {
     return project;
   }
 
-  public void setProject(String project) {
+  public void setProject(Long project) {
     this.project = project;
   }
 

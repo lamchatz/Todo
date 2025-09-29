@@ -1,10 +1,10 @@
 package todo.services;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import todo.dtos.ProjectDTO;
-import todo.dtos.TaskDTO;
+import todo.dtos.ProjectDisplayDTO;
 import todo.entities.Project;
-import todo.entities.Task;
 import todo.repositories.ProjectRepository;
 
 import java.util.ArrayList;
@@ -20,7 +20,7 @@ public class ProjectService {
   }
 
   public Collection<ProjectDTO> findAll() {
-    return theConvertedDTOs(projectRepository.findAll());
+    return theConvertedDTOs(projectRepository.findAll(Sort.by(Sort.Direction.ASC, "name")));
   }
 
   private Collection<ProjectDTO> theConvertedDTOs(Collection<Project> projects) {
@@ -66,4 +66,14 @@ public class ProjectService {
     this.projectRepository.deleteById(id);
   }
 
+  public Collection<ProjectDisplayDTO> getDisplayProjects() {
+    Collection<Project> projects = projectRepository.findAll(Sort.by(Sort.Direction.ASC, "name"));
+    Collection<ProjectDisplayDTO> dtos = new ArrayList<>(projects.size());
+
+    for (Project project : projects) {
+      dtos.add(new ProjectDisplayDTO(project.getId(), project.getName()));
+    }
+
+    return dtos;
+  }
 }

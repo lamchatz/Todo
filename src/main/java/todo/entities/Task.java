@@ -2,9 +2,11 @@ package todo.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 import java.time.LocalDateTime;
 
@@ -14,6 +16,7 @@ public class Task {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  @Column(nullable = false)
   private String title;
   @Column(columnDefinition = "TEXT")
   private String description;
@@ -24,7 +27,9 @@ public class Task {
   private LocalDateTime completedDate;
   @Column(nullable = false, columnDefinition = "integer default 0")
   private int progress;
-  private String project;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  private Project project;
 
   // Constructors
   protected Task() {
@@ -32,7 +37,7 @@ public class Task {
     lastUpdatedDate = LocalDateTime.now();
   }
 
-  public Task(String title, String description, int progress, String project) {
+  public Task(String title, String description, int progress, Project project) {
     this.title = title;
     this.description = description;
     this.project = project;
@@ -116,11 +121,11 @@ public class Task {
     setCompleted(progress == 100);
   }
 
-  public String getProject() {
+  public Project getProject() {
     return project;
   }
 
-  public void setProject(String project) {
+  public void setProject(Project project) {
     this.project = project;
   }
 

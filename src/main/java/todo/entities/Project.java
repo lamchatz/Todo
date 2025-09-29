@@ -1,10 +1,15 @@
 package todo.entities;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+import java.util.ArrayList;
+import java.util.Collection;
 
 @Entity
 public class Project {
@@ -12,17 +17,25 @@ public class Project {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
+  @Column(unique = true, nullable = false)
   private String name;
   @Column(columnDefinition = "TEXT")
   private String description;
+  @OneToMany(
+    mappedBy = "project",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
+  )
+  private final Collection<Task> tasks;
 
-  Project() {
-    super();
+  protected Project() {
+    this.tasks = new ArrayList<>();
   }
 
   public Project(String name, String description) {
     this.name = name;
     this.description = description;
+    this.tasks = new ArrayList<>();
   }
 
   public Long getId() {
@@ -47,6 +60,16 @@ public class Project {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public void addTask(Task task) {
+    this.tasks.add(task);
+    task.setProject(this);
+  }
+
+  public void removeTask(Task task) {
+    this.tasks.remove(task);
+    task.setProject(null);
   }
 
   @Override

@@ -6,30 +6,38 @@
 
       <!-- Add mode -->
       <div *ngIf="isNew; else viewOrEditMode">
-        <label>Title:</label>
-        <input type="text" formControlName="title" placeholder="Title" />
+        <label>Title
+          <input type="text" formControlName="title" placeholder="Title" />
+        </label>
         <div class="error" *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
           Title is required
         </div>
 
-        <label>Description:</label>
-        <textarea formControlName="description" placeholder="Description"></textarea>
+        <label>Description
+          <textarea formControlName="description" placeholder="Description"></textarea>
+        </label>
         <div class="error" *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
           Description is required
         </div>
 
         <div class="form-group">
-          <label>Progress</label>
-          <select formControlName="progress">
-            <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
-          </select>
+          <label>Progress
+            <select formControlName="progress">
+              <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
+            </select>
+          </label>
         </div>
 
         <div class="form-group">
-          <label>Project</label>
-          <select formControlName="project" [disabled]="!!task.completed">
-            <option *ngFor="let value of projects" [value]="value">{{ value }}</option>
-          </select>
+          <label>
+            Project
+            <select formControlName="project" [disabled]="!!task.completed">
+              <option *ngFor="let project of projects" [value]="project.id">
+                {{ project.name }}
+              </option>
+
+            </select>
+          </label>
         </div>
 
         <div class="buttons add-mode">
@@ -42,24 +50,29 @@
       <ng-template #viewOrEditMode>
         <p><strong>Title:</strong> Task #{{ task.id }}: {{ task.title }}</p>
 
-        <label>Description:</label>
-        <textarea formControlName="description" [readonly]="!!task.completed"></textarea>
+        <label>Description
+          <textarea formControlName="description" [readonly]="!!task.completed"></textarea>
+        </label>
         <div class="error" *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
           Description is required
         </div>
 
         <div class="form-group">
-          <label>Progress</label>
-          <select formControlName="progress">
-            <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
-          </select>
+          <label>Progress
+            <select formControlName="progress">
+              <option *ngFor="let value of progressValues" [value]="value">{{ value }}%</option>
+            </select>
+          </label>
         </div>
 
         <div class="form-group">
-          <label>Project</label>
-          <select formControlName="project" [disabled]="!!task.completed">
-            <option *ngFor="let value of projects" [value]="value">{{ value }}</option>
-          </select>
+          <label>Project
+            <select formControlName="project" [disabled]="!!task.completed">
+              <option *ngFor="let project of projects" [value]="project.id">
+                {{ project.name }}
+              </option>
+            </select>
+          </label>
         </div>
 
 

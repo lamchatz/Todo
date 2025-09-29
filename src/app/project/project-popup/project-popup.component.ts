@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { Project } from '../project.model';
@@ -29,13 +29,6 @@ export class ProjectPopupComponent implements OnChanges {
         name: this.project.name || '',
         description: this.project.description || ''
       });
-
-      // Disable fields if completed
-//       if (!this.isNew) {
-//         this.projectForm.get('description')?.disable();
-//       } else {
-//         this.projectForm.get('description')?.enable();
-//       }
     }
   }
 
@@ -52,7 +45,7 @@ export class ProjectPopupComponent implements OnChanges {
   }
 
   onDelete() {
-    if (this.project && 'id' in this.project) {
+    if (this.project && 'id' in this.project && confirm( 'Deleting this project will delete all its tasks.\nAre you sure you want to proceed?')) {
       this.delete.emit(this.project.id);
     }
   }

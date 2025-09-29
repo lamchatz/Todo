@@ -40,6 +40,7 @@
   <app-task-popup
     *ngIf="showTaskPopup"
     [task]="selectedTask"
+    [projects]="projects"
     [isNew]="isAdding"
     (close)="closePopup()"
     (save)="saveTask($event)"

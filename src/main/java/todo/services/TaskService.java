@@ -1,8 +1,10 @@
 package todo.services;
 
+import todo.entities.Project;
 import todo.entities.Task;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import todo.repositories.ProjectRepository;
 import todo.repositories.TaskRepository;
 import todo.dtos.TaskDTO;
 
@@ -13,9 +15,11 @@ import java.util.Collection;
 public class TaskService {
 
   private final TaskRepository taskRepository;
+  private final ProjectRepository projectRepository;
 
-  public TaskService(TaskRepository taskRepository) {
+  public TaskService(TaskRepository taskRepository, ProjectRepository projectRepository) {
     this.taskRepository = taskRepository;
+    this.projectRepository = projectRepository;
   }
 
   public Collection<TaskDTO> findAll() {
@@ -42,7 +46,11 @@ public class TaskService {
     dto.setLastUpdatedDate(task.getLastUpdatedDate());
     dto.setCompletedDate(task.getCompletedDate());
     dto.setProgress(task.getProgress());
-    dto.setProject(task.getProject());
+
+    Project project = task.getProject();
+    if (project != null) {
+      dto.setProject(project.getId());
+    }
     return dto;
   }
 
@@ -56,7 +64,12 @@ public class TaskService {
 
   private Task create(TaskDTO taskDTO) {
 
-    return taskRepository.save(new Task(taskDTO.getTitle(), taskDTO.getDescription(), taskDTO.getProgress(), taskDTO.getProject()));
+    Project project = null;
+    if (taskDTO.getProject() != -1) {
+      project = projectRepository.getReferenceById(taskDTO.getProject());
+    }
+    Task task = new Task(taskDTO.getTitle(), taskDTO.getDescription(), taskDTO.getProgress(), project);
+    return taskRepository.save(task);
   }
 
   private Task update(TaskDTO taskDTO) {
@@ -64,7 +77,11 @@ public class TaskService {
 
     task.setDescription(taskDTO.getDescription());
     task.setProgress(taskDTO.getProgress());
-    task.setProject(taskDTO.getProject());
+    Project project = null;
+    if (taskDTO.getProject() != -1) {
+      project = projectRepository.getReferenceById(taskDTO.getProject());
+    }
+    task.setProject(project);
     return taskRepository.save(task);
   }
 

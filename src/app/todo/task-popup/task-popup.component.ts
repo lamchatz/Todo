@@ -1,7 +1,8 @@
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { Task } from '../task.model';
+import { DisplayProject } from '../displayProject.model';
 
 @Component({
   selector: 'app-task-popup',
@@ -12,6 +13,7 @@ import { Task } from '../task.model';
 })
 export class TaskPopupComponent implements OnChanges {
   @Input() task: Task | Partial<Task> | null = null;
+  @Input() projects: DisplayProject[] | null = null;
   @Input() isNew: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Task>>();
@@ -25,7 +27,6 @@ export class TaskPopupComponent implements OnChanges {
   });
 
   progressValues = Array.from({ length: 11 }, (_, i) => i * 10);
-  projects = ['No Project', 'TODO', 'Recipe', 'Weight Tracker', 'Card Game'];
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['task'] && this.task) {
@@ -34,7 +35,7 @@ export class TaskPopupComponent implements OnChanges {
         title: this.task.title || '',
         description: this.task.description || '',
         progress: this.task.progress ?? 0,
-        project: this.task.project || 'No Project'
+        project: this.task.project || -1
       });
 
       // Disable fields if completed
@@ -54,7 +55,7 @@ export class TaskPopupComponent implements OnChanges {
     if (!this.taskForm.valid) return;
 
     const formValue = this.taskForm.getRawValue();
-
+    console.log(formValue);
     if (!this.isNew && this.task && 'id' in this.task) {
       this.save.emit({ id: this.task.id, ...formValue });
     } else if (this.isNew) {
