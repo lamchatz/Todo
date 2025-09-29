@@ -1,10 +1,22 @@
 <div class="projects-container">
-  <h3>Projects</h3>
-  <ul>
-    <li *ngFor="let project of projects" (click)="openProject(project)">
-      {{ project.name }}
-    </li>
-  </ul>
+  <table *ngIf="projects.length > 0" class="projects-table">
+    <thead>
+    <tr>
+      <th>Title</th>
+      <th>Completed</th>
+      <th>Incompleted</th>
+      <th>Total</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let project of projects" (click)="openProject(project)">
+      <td>{{ project.name }}</td>
+      <td>{{ project.completed }}</td>
+      <td>{{ project.incompleted }}</td>
+      <td>{{ project.total }}</td>
+    </tr>
+    </tbody>
+  </table>
 
   <p *ngIf="projects.length === 0">No Projects are available</p>
 

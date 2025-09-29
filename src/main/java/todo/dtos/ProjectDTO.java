@@ -7,7 +7,9 @@ public class ProjectDTO {
   private String name;
   private String description;
   private Collection<TaskDTO> tasks;
-
+  private int completed;
+  private int incompleted;
+  private int total;
 
   public ProjectDTO() {
     super();
@@ -43,6 +45,30 @@ public class ProjectDTO {
 
   public void setTasks(Collection<TaskDTO> tasks) {
     this.tasks = tasks;
+  }
+
+  public int getCompleted() {
+    return completed;
+  }
+
+  public void setCompleted(int completed) {
+    this.completed = completed;
+  }
+
+  public int getIncompleted() {
+    return incompleted;
+  }
+
+  public void setIncompleted(int incompleted) {
+    this.incompleted = incompleted;
+  }
+
+  public int getTotal() {
+    return total;
+  }
+
+  public void setTotal(int total) {
+    this.total = total;
   }
 
   @Override

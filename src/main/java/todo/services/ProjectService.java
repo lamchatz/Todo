@@ -40,19 +40,27 @@ public class ProjectService {
     dto.setId(project.getId());
     dto.setName(project.getName());
     dto.setDescription(project.getDescription());
-    dto.setTasks(theConvertedTabs(project.getTasks()));
+    setTasksInfo(dto, project.getTasks());
 
-   return dto;
+    return dto;
   }
 
-  private Collection<TaskDTO> theConvertedTabs(Collection<Task> tasks) {
-    Collection<TaskDTO> taskDTOs = new ArrayList<>(tasks.size());
+  private void setTasksInfo(ProjectDTO projectDTO, Collection<Task> tasks) {
+    int total = tasks.size();
+    int completed = 0;
+    Collection<TaskDTO> taskDTOs = new ArrayList<>(total);
 
     for (Task task : tasks) {
       taskDTOs.add(task.toDTO());
+      if (task.isCompleted()) {
+        completed++;
+      }
     }
 
-    return taskDTOs;
+    projectDTO.setTasks(taskDTOs);
+    projectDTO.setCompleted(completed);
+    projectDTO.setIncompleted(total - completed);
+    projectDTO.setTotal(total);
   }
 
 

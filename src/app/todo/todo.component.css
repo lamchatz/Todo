@@ -17,6 +17,12 @@
   border-radius: 8px;
 }
 
+.task-list li:hover {
+  background-color: #e5e5e5;
+  cursor: pointer;
+}
+
+
 .task-list h2 {
   margin-top: 0;
 }

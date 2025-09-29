@@ -5,4 +5,7 @@ export interface Project {
   name: string;
   description?: string;
   tasks: Task[];
+  completed: number;
+  incompleted: number;
+  total: number;
 }
