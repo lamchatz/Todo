@@ -1,11 +1,20 @@
 <div class="projects-container">
+
   <table *ngIf="projects.length > 0" class="projects-table">
     <thead>
     <tr>
-      <th>Title</th>
-      <th>Completed</th>
-      <th>Incompleted</th>
-      <th>Total</th>
+      <th (click)="sortData('name')">
+        Title <span *ngIf="sortColumn === 'name'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="sortData('completed')">
+        Completed <span *ngIf="sortColumn === 'completed'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="sortData('incompleted')">
+        Incompleted <span *ngIf="sortColumn === 'incompleted'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="sortData('total')">
+        Total <span *ngIf="sortColumn === 'total'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
     </tr>
     </thead>
     <tbody>
