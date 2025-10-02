@@ -1,4 +1,40 @@
 <div class="container">
+
+  <div class="search-form">
+    <label>
+      Id
+      <input
+        type="number"
+        [(ngModel)]="searchTaskId"
+        min="1"
+        class="no-spinner"
+        (input)="validateTaskId()"
+      />
+    </label>
+
+    <label>
+      Title
+      <input type="text" [(ngModel)]="searchTitle" />
+    </label>
+
+    <label>
+      Project
+      <select [(ngModel)]="searchProjectId">
+        <option *ngFor="let project of searchProjects" [value]="project.id">
+          {{ project.name }}
+        </option>
+      </select>
+    </label>
+
+    <!-- button container -->
+    <div class="button-group">
+      <button (click)="searchTasks()">Search</button>
+      <button (click)="resetSearch()">Reset</button>
+    </div>
+  </div>
+
+
+
   <div class="tasks">
     <!-- Incomplete tasks -->
     <div class="task-list">

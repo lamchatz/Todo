@@ -16,9 +16,13 @@ import { TaskPopupComponent } from './task-popup/task-popup.component';
 export class TodoComponent implements OnInit {
   tasks: Task[] = [];
   projects: Display[] = [];
+  searchProjects: Display[] = [];
   selectedTask: Task | Partial<Task> | null = null;
   showTaskPopup: boolean = false;
   isAdding: boolean = false;
+  searchTaskId: number | null = null;
+  searchTitle: string = '';
+  searchProjectId: number = -1;
 
   constructor(private readonly todoService: TodoService) {}
 
@@ -81,8 +85,33 @@ export class TodoComponent implements OnInit {
 
   loadProjects() {
     this.todoService.loadProjects().subscribe((data: Display[]) => {
+          this.searchProjects = data;
           this.projects = data;
           this.projects.unshift({id: -1, name: 'No Project'});
+
+          // Filter out "No Project" for search form
+          this.searchProjects = this.projects.filter(p => p.id !== -1);
     });
   }
+
+  searchTasks(): void {
+    const projectId = this.searchProjectId === -1 ? null : this.searchProjectId;
+    this.todoService.searchTasksBy(this.searchTaskId, this.searchTitle, projectId).subscribe((data: Task[]) => {
+      this.tasks = data;
+    });
+  }
+
+  resetSearch(): void {
+    this.searchTaskId = null;
+    this.searchTitle = '';
+    this.searchProjectId = -1;
+    this.fetchTasks();
+  }
+
+  validateTaskId() {
+    if (this.searchTaskId != null && this.searchTaskId < 1) {
+      this.searchTaskId = 1;
+    }
+  }
+
 }

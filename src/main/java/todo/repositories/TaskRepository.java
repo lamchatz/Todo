@@ -1,9 +1,9 @@
 package todo.repositories;
 
-import todo.entities.Task;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import todo.entities.Task;
 
 @Repository
-public interface TaskRepository extends JpaRepository<Task, Long> {
+public interface TaskRepository extends JpaRepository<Task, Long>, BetterTaskRepository {
 }

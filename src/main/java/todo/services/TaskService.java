@@ -1,12 +1,12 @@
 package todo.services;
 
-import todo.entities.Project;
-import todo.entities.Task;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import todo.dtos.TaskDTO;
+import todo.entities.Project;
+import todo.entities.Task;
 import todo.repositories.ProjectRepository;
 import todo.repositories.TaskRepository;
-import todo.dtos.TaskDTO;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -80,5 +80,9 @@ public class TaskService {
     }
 
     return taskRepository.save(task).toDTO();
+  }
+
+  public Collection<TaskDTO> searchTasksBy(Long id, String title, Long projectId) {
+    return theConvertedDTOs(taskRepository.searchBy(id, title, projectId));
   }
 }

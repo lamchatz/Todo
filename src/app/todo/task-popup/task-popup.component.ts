@@ -55,7 +55,6 @@ export class TaskPopupComponent implements OnChanges {
     if (!this.taskForm.valid) return;
 
     const formValue = this.taskForm.getRawValue();
-    console.log(formValue);
     if (!this.isNew && this.task && 'id' in this.task) {
       this.save.emit({ id: this.task.id, ...formValue });
     } else if (this.isNew) {

@@ -32,4 +32,14 @@ export class TodoService {
     return this.http.get<Display[]>(`${this.apiUrl}/loadProjects`);
   }
 
+  searchTasksBy(id:number | null, title: string | null, projectId: number | null): Observable<Task[]> {
+    const params: any = {};
+    if (id) {
+      params.id = id;
+    }
+    if (title) params.title = title;
+    if (projectId !== null) params.projectId = projectId;
+
+    return this.http.get<Task[]>(`${this.apiUrl}/searchTasksBy`, { params });
+  }
 }
