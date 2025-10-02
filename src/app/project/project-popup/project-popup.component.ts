@@ -31,6 +31,15 @@ export class ProjectPopupComponent implements OnChanges {
     }
   }
 
+  get progress(): number | null {
+    if (!this.project || !Array.isArray(this.project.tasks) || this.project.tasks.length === 0) {
+      return null;
+    }
+    const total = this.project.tasks.length;
+    const completed = this.project.tasks.filter(t => t.completed).length;
+    return Math.round((completed / total) * 100);
+  }
+
   onSave() {
     if (!this.projectForm.valid) return;
 

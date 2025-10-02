@@ -37,6 +37,13 @@
           Description is required
         </div>
 
+        <div class="progress-section" *ngIf="progress !== null">
+          <label>Progress: {{progress}}%</label>
+          <div class="progress-bar-wrapper" *ngIf="progress !== null">
+            <div class="progress-bar" [style.width.%]="progress"></div>
+          </div>
+        </div>
+
         <div class="tasks-section">
           <label class="tasks-label">Tasks</label>
           <div class="tasks-grid-wrapper">
