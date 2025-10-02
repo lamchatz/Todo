@@ -48,23 +48,10 @@ textarea {
   resize: vertical;
 }
 
-.tasks-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
 .tasks-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-}
-
-.task-item {
-  padding: 6px;
-  font-size: 13px;
-  background: #f9f9f9;
-  border-radius: 6px;
 }
 
 .task-item .completed {
@@ -86,11 +73,29 @@ textarea {
 .tasks-label {
   font-weight: bold;
   margin-bottom: 6px;
-  position: sticky;   /* Makes the label stick to the top */
-  top: 0;             /* Stick to the top of the scroll container */
-  background: white;  /* So it doesn’t overlay with content */
-  z-index: 1;         /* Ensure it’s above the tasks */
-  padding: 2px 0;     /* Optional spacing */
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  padding: 2px 0;
+}
+
+.task-item {
+  font-size: 13px;
+  background-color: #f0f0f0; /* slightly darker than white */
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.task-item:hover {
+  background-color: #e0e0e0; /* pop effect on hover */
+  transform: translateY(-1px);
+}
+
+.clickable-task {
+  cursor: pointer;
 }
 
 .tasks-grid-wrapper {
@@ -115,7 +120,6 @@ textarea {
   background-color: #4caf50;
   transition: width 0.3s ease;
 }
-
 
 /* Add mode buttons (bottom-left) */
 .buttons.add-mode {

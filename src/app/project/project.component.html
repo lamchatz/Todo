@@ -40,5 +40,7 @@
     (close)="closePopup()"
     (save)="saveProject($event)"
     (delete)="deleteProject($event)"
-  ></app-project-popup>
+    (taskClick)="onTaskClick($event)"> <!-- $event is now number -->
+  </app-project-popup>
+
 </div>

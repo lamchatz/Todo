@@ -47,4 +47,19 @@ export class HomeComponent {
       }
     });
   }
+
+  onTaskClicked(taskId: number) {
+    if (this.tabsComponent) {
+      // Switch to Tasks tab
+      this.tabsComponent.switchToTab('tasks');
+
+      // Wait for TodoComponent to render
+      setTimeout(() => {
+        if (this.todoComponent) {
+          this.todoComponent.searchTaskId = taskId;
+          this.todoComponent.searchTasks();
+        }
+      });
+    }
+  }
 }

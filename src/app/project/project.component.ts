@@ -21,6 +21,8 @@ export class ProjectComponent implements OnInit {
   sortDirection: 'asc' | 'desc' = 'asc';
 
   @Output() totalClick = new EventEmitter<number>();
+  @Output() taskClick = new EventEmitter<number>();
+
 
   constructor(private readonly projectService: ProjectService) {}
 
@@ -87,4 +89,9 @@ export class ProjectComponent implements OnInit {
   onTotalClick(project: Project) {
     this.totalClick.emit(project.id);
   }
+
+  onTaskClick(taskId: number) {
+    this.taskClick.emit(taskId); // bubble up to HomeComponent
+  }
+
 }

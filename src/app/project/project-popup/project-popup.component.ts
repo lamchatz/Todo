@@ -16,6 +16,7 @@ export class ProjectPopupComponent implements OnChanges {
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Project>>();
   @Output() delete = new EventEmitter<number>();
+  @Output() taskClick = new EventEmitter<number>(); // emits task ID
 
   projectForm: FormGroup = new FormGroup({
     name: new FormControl('', this.isNew ? Validators.required : []),
@@ -53,22 +54,20 @@ export class ProjectPopupComponent implements OnChanges {
   }
 
   onDelete() {
-    if (!this.project || !('id' in this.project)) {
-      console.warn("Project not found:", this.project);
-      return;
-    }
+    if (!this.project || !('id' in this.project)) return;
 
     const hasTasks = Array.isArray(this.project.tasks) && this.project.tasks.length > 0;
 
-    if (!hasTasks || confirm(
-      "Deleting this project will delete all its tasks.\nAre you sure you want to proceed?"
-    )) {
+    if (!hasTasks || confirm("Deleting this project will delete all its tasks.\nAre you sure you want to proceed?")) {
       this.delete.emit(this.project.id);
     }
   }
 
-
   onClose() {
     this.close.emit();
+  }
+
+  handleTaskClick(taskId: number) {
+    this.taskClick.emit(taskId);
   }
 }

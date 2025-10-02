@@ -38,32 +38,36 @@
         </div>
 
         <div class="progress-section" *ngIf="progress !== null">
-          <label>Progress: {{progress}}%</label>
-          <div class="progress-bar-wrapper" *ngIf="progress !== null">
-            <div class="progress-bar" [style.width.%]="progress"></div>
-          </div>
+          <label>Progress: {{progress}}%
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar" [style.width.%]="progress"></div>
+            </div>
+          </label>
         </div>
 
         <div class="tasks-section">
-          <label class="tasks-label">Tasks</label>
-          <div class="tasks-grid-wrapper">
-            <div class="tasks-grid">
-              <div class="task-item" *ngFor="let task of project.tasks">
-                <span [class.completed]="task.completed">
-                  Task #{{ task.id }}: {{ task.title }}
-                </span>
-                <span class="status">
-                  <ng-container *ngIf="task.completed;">
-                    - {{ task.completedDate | date:'short' }}
-                  </ng-container>
-                </span>
+          <label class="tasks-label">Tasks
+            <div class="tasks-grid-wrapper">
+              <div class="tasks-grid">
+                <div class="task-item clickable-task"
+                     *ngFor="let task of project.tasks"
+                     (click)="handleTaskClick(task.id)">
+                  <span [class.completed]="task.completed">
+                    Task #{{ task.id }}: {{ task.title }}
+                  </span>
+                  <span class="status">
+                    <ng-container *ngIf="task.completed">
+                      - {{ task.completedDate | date:'short' }}
+                    </ng-container>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          </label>
         </div>
 
         <div class="buttons view-mode">
-          <button type="submit" >Save</button>
+          <button type="submit">Save</button>
           <button type="button" (click)="onDelete()">Delete</button>
           <button type="button" (click)="onClose()">Close</button>
         </div>

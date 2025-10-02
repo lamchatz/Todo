@@ -7,6 +7,9 @@
   </ng-template>
 
   <ng-template #projectsTemplate>
-    <app-project (totalClick)="onProjectTotalClick($event)"></app-project>
+    <app-project
+      (totalClick)="onProjectTotalClick($event)"
+      (taskClick)="onTaskClicked($event)">
+    </app-project>
   </ng-template>
 </div>
