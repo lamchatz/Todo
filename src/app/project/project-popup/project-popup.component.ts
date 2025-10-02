@@ -44,10 +44,20 @@ export class ProjectPopupComponent implements OnChanges {
   }
 
   onDelete() {
-    if (this.project && 'id' in this.project && confirm( 'Deleting this project will delete all its tasks.\nAre you sure you want to proceed?')) {
+    if (!this.project || !('id' in this.project)) {
+      console.warn("Project not found:", this.project);
+      return;
+    }
+
+    const hasTasks = Array.isArray(this.project.tasks) && this.project.tasks.length > 0;
+
+    if (!hasTasks || confirm(
+      "Deleting this project will delete all its tasks.\nAre you sure you want to proceed?"
+    )) {
       this.delete.emit(this.project.id);
     }
   }
+
 
   onClose() {
     this.close.emit();
