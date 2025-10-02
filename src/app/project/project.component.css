@@ -16,9 +16,18 @@
   cursor: pointer;
 }
 
+
 .projects-table th {
   background-color: #f4f4f4;
   font-weight: bold;
+}
+
+.link-cell {
+  cursor: pointer;
+}
+
+.clickable-cell {
+  cursor: pointer;
 }
 
 .add-project-container {

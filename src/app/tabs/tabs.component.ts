@@ -1,4 +1,3 @@
-// src/app/tabs/tabs.component.ts
 import { Component, Input, Output, EventEmitter, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -31,5 +30,10 @@ export class TabsComponent {
   selectTab(tabKey: string) {
     this.activeTab = tabKey;
     this.tabChange.emit(tabKey);
+  }
+
+  // helper to switch tab from parent
+  switchToTab(tabKey: string) {
+    this.selectTab(tabKey);
   }
 }

@@ -7,6 +7,6 @@
   </ng-template>
 
   <ng-template #projectsTemplate>
-    <app-project></app-project>
+    <app-project (totalClick)="onProjectTotalClick($event)"></app-project>
   </ng-template>
 </div>

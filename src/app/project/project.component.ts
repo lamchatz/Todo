@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProjectService } from './project.service';
@@ -19,6 +19,8 @@ export class ProjectComponent implements OnInit {
   isAdding: boolean = false;
   sortColumn: string = '';
   sortDirection: 'asc' | 'desc' = 'asc';
+
+  @Output() totalClick = new EventEmitter<number>();
 
   constructor(private readonly projectService: ProjectService) {}
 
@@ -50,12 +52,11 @@ export class ProjectComponent implements OnInit {
   }
 
   saveProject(project: Partial<Project>) {
-    this.projectService.saveProject(project).subscribe((savedProject: Project) => {
+    this.projectService.saveProject(project).subscribe(() => {
       this.fetchProjects();
       this.closePopup();
     });
   }
-
 
   deleteProject(id: number) {
     this.projectService.deleteProject(id).subscribe(() => {
@@ -66,7 +67,6 @@ export class ProjectComponent implements OnInit {
 
   sortData(column: keyof Project) {
     if (this.sortColumn === column) {
-      // toggle direction if same column
       this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
     } else {
       this.sortColumn = column;
@@ -77,11 +77,14 @@ export class ProjectComponent implements OnInit {
       const valA = a[column];
       const valB = b[column];
 
-      if (valA == null || valB == null) return 0; // handle undefined
+      if (valA == null || valB == null) return 0;
       if (valA < valB) return this.sortDirection === 'asc' ? -1 : 1;
       if (valA > valB) return this.sortDirection === 'asc' ? 1 : -1;
       return 0;
     });
   }
 
+  onTotalClick(project: Project) {
+    this.totalClick.emit(project.id);
+  }
 }

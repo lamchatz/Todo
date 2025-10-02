@@ -18,11 +18,11 @@
     </tr>
     </thead>
     <tbody>
-    <tr *ngFor="let project of projects" (click)="openProject(project)">
-      <td>{{ project.name }}</td>
-      <td>{{ project.completed }}</td>
-      <td>{{ project.incompleted }}</td>
-      <td>{{ project.total }}</td>
+    <tr *ngFor="let project of projects">
+      <td (click)="openProject(project)" class="clickable-cell">{{ project.name }}</td>
+      <td (click)="openProject(project)" class="clickable-cell">{{ project.completed }}</td>
+      <td (click)="openProject(project)" class="clickable-cell">{{ project.incompleted }}</td>
+      <td (click)="onTotalClick(project)" class="link-cell">{{ project.total }}</td>
     </tr>
     </tbody>
   </table>

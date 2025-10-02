@@ -15,6 +15,8 @@ export class HomeComponent {
   @ViewChild('tasksTemplate', { static: true }) tasksTemplate!: TemplateRef<any>;
   @ViewChild('projectsTemplate', { static: true }) projectsTemplate!: TemplateRef<any>;
   @ViewChild(ProjectComponent) projectComponent!: ProjectComponent;
+  @ViewChild(TabsComponent) tabsComponent!: TabsComponent;
+  @ViewChild(TodoComponent) todoComponent!: TodoComponent;
 
   tabs: Tab[] = [];
 
@@ -29,5 +31,20 @@ export class HomeComponent {
     if (tabKey === 'projects' && this.projectComponent) {
       this.projectComponent.fetchProjects();
     }
+  }
+
+  onProjectTotalClick(projectId: number) {
+    // Switch to Tasks tab
+    if (this.tabsComponent) {
+      this.tabsComponent.switchToTab('tasks');
+    }
+
+    // Wait for TodoComponent to render
+    setTimeout(() => {
+      if (this.todoComponent) {
+        this.todoComponent.searchProjectId = projectId;
+        this.todoComponent.searchTasks();
+      }
+    });
   }
 }
