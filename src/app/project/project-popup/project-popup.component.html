@@ -52,14 +52,18 @@
                 <div class="task-item clickable-task"
                      *ngFor="let task of project.tasks"
                      (click)="handleTaskClick(task.id)">
-                  <span [class.completed]="task.completed">
-                    Task #{{ task.id }}: {{ task.title }}
-                  </span>
-                  <span class="status">
+                    <span [class.completed]="task.completed">
+                      Task #{{ task.id }}: {{ task.title }}
+                    </span>
+                   <span class="status">
                     <ng-container *ngIf="task.completed">
                       - {{ task.completedDate | date:'short' }}
                     </ng-container>
                   </span>
+                  <!-- Progress bar for unfinished tasks -->
+                  <div *ngIf="!task.completed && task.progress !== undefined" class="task-progress-wrapper">
+                    <div class="task-progress" [style.width.%]="task.progress"></div>
+                  </div>
                 </div>
               </div>
             </div>
