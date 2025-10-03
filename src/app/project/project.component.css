@@ -32,8 +32,8 @@
 
 .add-project-container {
   display: flex;
-  justify-content: flex-end; /* Aligns to the right */
-  margin-top: 1.5rem;        /* Space between table and button */
+  justify-content: flex-end;
+  margin-top: 1.5rem;
 }
 
 .add-project-container button {

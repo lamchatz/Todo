@@ -34,7 +34,7 @@ ul {
 
 .add-task-container {
   display: flex;
-  justify-content: flex-end; /* right-align button */
+  justify-content: flex-end;
   margin-top: 20px;
 }
 
@@ -82,7 +82,7 @@ ul {
 }
 
 .search-form .button-group {
-  margin-left: auto; /* pushes buttons to the right */
+  margin-left: auto;
   display: flex;
   gap: 10px;
 }

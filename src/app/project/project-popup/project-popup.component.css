@@ -82,7 +82,7 @@ textarea {
 
 .task-item {
   font-size: 13px;
-  background-color: #f0f0f0; /* slightly darker than white */
+  background-color: #f0f0f0;
   padding: 6px 10px;
   margin-bottom: 4px;
   border-radius: 6px;
@@ -90,7 +90,7 @@ textarea {
 }
 
 .task-item:hover {
-  background-color: #e0e0e0; /* pop effect on hover */
+  background-color: #e0e0e0;
   transform: translateY(-1px);
 }
 
@@ -99,7 +99,7 @@ textarea {
 }
 
 .tasks-grid-wrapper {
-  max-height: 200px;   /* Scrollable height */
+  max-height: 200px;
   overflow-y: auto;
   border: 1px solid #eee;
   border-radius: 5px;
@@ -132,23 +132,21 @@ textarea {
 
 .task-progress {
   height: 100%;
-  background-color: #4caf50; /* blue for in-progress */
+  background-color: #4caf50;
   transition: width 0.3s ease;
 }
 
-/* Add mode buttons (bottom-left) */
 .buttons.add-mode {
   display: flex;
   gap: 10px;
-  justify-content: flex-end; /* left aligned */
+  justify-content: flex-end;
   margin-top: 10px;
 }
 
-/* View/edit mode buttons (right-aligned) */
 .buttons.view-mode {
   display: flex;
   gap: 10px;
-  justify-content: flex-end; /* right aligned */
+  justify-content: flex-end;
   margin-top: 10px;
 }
 
