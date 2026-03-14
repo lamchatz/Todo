@@ -1,1 +1,0 @@
-{"ast":null,"code":"import { TodoComponent } from './todo/todo.component';\nexport const routes = [{\n  path: '',\n  component: TodoComponent\n} // default page\n];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

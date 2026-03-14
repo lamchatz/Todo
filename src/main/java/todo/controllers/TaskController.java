@@ -17,7 +17,7 @@ import todo.services.TaskService;
 import java.util.Collection;
 
 @RestController
-@RequestMapping("/api/todos")
+@RequestMapping("/tasks")
 public class TaskController {
 
   private final TaskService taskService;
@@ -28,12 +28,12 @@ public class TaskController {
     this.projectService = projectService;
   }
 
-  @GetMapping("/getAllTasks")
+  @GetMapping("/tasks")
   public Collection<TaskDTO> getAllTasks() {
     return taskService.findAll();
   }
 
-  @PostMapping("/saveTask")
+  @PostMapping("/save")
   public TaskDTO saveTask(@RequestBody TaskDTO task) {
     return taskService.save(task);
   }
@@ -48,7 +48,7 @@ public class TaskController {
     taskService.toggleTask(id);
   }
 
-  @GetMapping("/loadProjects")
+  @GetMapping("/projects")
   public Collection<DisplayDTO> loadProjects() {
     return projectService.getDisplayProjects();
   }
